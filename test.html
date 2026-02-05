@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>اختبار فايربيز</title>
+</head>
+<body>
+
+<button id="save">حفظ اختبار</button>
+
+<script type="module">
+  import { db } from "./firebase.js";
+  import { collection, addDoc } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-firestore.js";
+
+  document.getElementById("save").onclick = async () => {
+    await addDoc(collection(db, "test"), {
+      value: "شغال",
+      time: new Date().toISOString()
+    });
+    alert("تم الحفظ");
+  };
+</script>
+
+</body>
+</html>
